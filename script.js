@@ -80,15 +80,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const accordionHeaders = document.querySelectorAll('.accordion-header');
 
   accordionHeaders.forEach(header => {
-    header.addEventListener('click', () => {
+    header.addEventListener('click', (e) => {
+      // Prevent event from bubbling up to parent elements
+      e.stopPropagation();
+      
       const item = header.parentElement;
       const isOpen = item.classList.contains('open');
 
       // Close all in same group
       const group = item.closest('.accordion-group');
-      group.querySelectorAll('.accordion-item').forEach(i => {
-        i.classList.remove('open');
-      });
+      if (group) {
+        group.querySelectorAll('.accordion-item').forEach(i => {
+          i.classList.remove('open');
+        });
+      }
 
       // Toggle clicked
       if (!isOpen) {
