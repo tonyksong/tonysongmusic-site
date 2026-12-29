@@ -1,28 +1,58 @@
+# Default: allow all crawlers, including Google Search (Googlebot).
 User-agent: *
 Allow: /
 
-# AI / answer-engine crawlers are welcome
-User-agent: GPTBot
+# Google Search — explicitly allowed. Google-Extended (below) controls
+# model training only; it does not affect Google Search crawling.
+User-agent: Googlebot
 Allow: /
 
-User-agent: ChatGPT-User
-Allow: /
-
+# --- Search / answer-engine crawlers (not model training) ---
+# These fetch pages to build search indexes or to answer a user's
+# live query. Allowing them does not authorize training on the content.
+#
+# OpenAI search: indexes the site for ChatGPT Search and may show
+# content in search results. Distinct from GPTBot (training) below.
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ClaudeBot
+# OpenAI: fetches a page on a user's explicit request (e.g. ChatGPT
+# browsing). Distinct from GPTBot (training) below.
+User-agent: ChatGPT-User
 Allow: /
 
+# Anthropic search: indexes the site for search / answer display.
+# Distinct from ClaudeBot (training) below.
 User-agent: Claude-SearchBot
 Allow: /
 
+# Perplexity: indexes the site for search / answer display.
 User-agent: PerplexityBot
 Allow: /
 
+# --- Model-training crawlers ---
+# POLICY CHOICE (unchanged from 3de29ba — do not change without review):
+# currently allowed. Allowing a training crawler means the site may be
+# used as training data for future models; it is separate from the
+# search crawlers above. Blocking one stops future training crawls
+# only — it does not remove content already collected.
+#
+# OpenAI model training. Distinct from OAI-SearchBot / ChatGPT-User.
+User-agent: GPTBot
+Allow: /
+
+# Anthropic model training. Distinct from Claude-SearchBot.
+User-agent: ClaudeBot
+Allow: /
+
+# Google Gemini training (Google-Extended). Blocking this would NOT
+# affect Google Search (Googlebot above); it would only opt out of
+# using the content for Gemini training.
 User-agent: Google-Extended
 Allow: /
 
+# Common Crawl: open web crawl whose dataset is widely used to train
+# language models. Distinct from a search index.
 User-agent: CCBot
 Allow: /
 
