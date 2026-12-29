@@ -763,7 +763,7 @@ a:hover {
 .accordion-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 8px;
 }
 
 .accordion-item {
@@ -771,6 +771,7 @@ a:hover {
   border-radius: 8px;
   overflow: hidden;
   transition: border-color 0.3s ease;
+  margin-bottom: 4px; /* Add spacing between items */
 }
 
 .accordion-item:hover {
@@ -792,6 +793,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   transition: all 0.3s ease;
+  border-radius: 8px; /* Add rounded corners */
 }
 
 .accordion-header::after {
@@ -810,12 +812,14 @@ a:hover {
 
 .accordion-header:hover {
   color: var(--accent);
+  background: var(--bg-card-hover); /* Add hover effect */
 }
 
 .accordion-body {
   max-height: 0;
   overflow: hidden;
   transition: max-height 0.35s ease, padding 0.35s ease;
+  background: var(--bg-card); /* Add background to body */
 }
 
 .accordion-item.open .accordion-body {
@@ -839,7 +843,7 @@ a:hover {
   align-items: center;
   gap: 6px;
   margin-top: 10px;
-  padding: 6px 16px;
+  padding: 8px 16px;
   font-size: 0.8rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -848,6 +852,7 @@ a:hover {
   background: var(--accent);
   border-radius: 4px;
   transition: all 0.3s ease;
+  text-decoration: none; /* Ensure no underline */
 }
 
 .pdf-link::before {
